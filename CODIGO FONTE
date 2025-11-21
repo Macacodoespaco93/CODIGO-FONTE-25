@@ -1,0 +1,344 @@
+import React, { useState, useEffect } from 'react';
+import { Volume2, Phone, Globe, CreditCard, Users, Settings, ChevronRight, Home, ArrowLeft, Check, X } from 'lucide-react';
+
+const DigiSeniorApp = () => {
+  const [currentScreen, setCurrentScreen] = useState('home');
+  const [fontSize, setFontSize] = useState('normal');
+  const [highContrast, setHighContrast] = useState(false);
+  const [currentModule, setCurrentModule] = useState(null);
+  const [currentLesson, setCurrentLesson] = useState(0);
+  const [completedLessons, setCompletedLessons] = useState({});
+  const [userProgress, setUserProgress] = useState(0);
+
+  const modules = [
+    {
+      id: 'smartphone',
+      title: 'Conhecendo seu Smartphone',
+      icon: Phone,
+      color: 'bg-blue-500',
+      lessons: [
+        { title: 'Ligar e Desligar', content: 'Pressione o botão lateral por 3 segundos para ligar. Para desligar, pressione novamente e escolha "Desligar".' },
+        { title: 'Ajustar Volume', content: 'Use os botões laterais: o de cima aumenta o volume, o de baixo diminui. Teste agora!' },
+        { title: 'Conectar à Internet', content: 'Deslize o dedo de cima para baixo na tela. Toque no ícone Wi-Fi. Escolha sua rede e digite a senha.' }
+      ]
+    },
+    {
+      id: 'whatsapp',
+      title: 'WhatsApp para Iniciantes',
+      icon: Volume2,
+      color: 'bg-green-500',
+      lessons: [
+        { title: 'Enviar Mensagem', content: 'Abra o WhatsApp. Toque no ícone de mensagem (balãozinho). Escolha um contato. Digite sua mensagem e toque no botão verde de enviar.' },
+        { title: 'Enviar Foto', content: 'Na conversa, toque no clipe de papel. Escolha "Galeria". Selecione a foto e toque em enviar.' },
+        { title: 'Fazer Chamada de Voz', content: 'Abra uma conversa. Toque no ícone de telefone no topo da tela. Aguarde o contato atender.' }
+      ]
+    },
+    {
+      id: 'internet',
+      title: 'Navegação Segura',
+      icon: Globe,
+      color: 'bg-purple-500',
+      lessons: [
+        { title: 'Pesquisar no Google', content: 'Abra o navegador (ícone colorido). Toque na barra de pesquisa. Digite o que deseja buscar e toque em "Pesquisar".' },
+        { title: 'Sites Confiáveis', content: 'Sites seguros mostram um cadeado ao lado do endereço. Nunca digite senhas em sites sem cadeado!' },
+        { title: 'Cuidado com Golpes', content: 'Desconfie de mensagens pedindo dinheiro. Bancos nunca pedem senhas por mensagem. Em caso de dúvida, não clique!' }
+      ]
+    },
+    {
+      id: 'banking',
+      title: 'Serviços Bancários',
+      icon: CreditCard,
+      color: 'bg-orange-500',
+      lessons: [
+        { title: 'Acessar o App', content: 'Encontre o aplicativo do seu banco (geralmente azul ou vermelho). Toque para abrir. Digite sua senha de 4 ou 6 dígitos.' },
+        { title: 'Consultar Saldo', content: 'Na tela inicial, você verá seu saldo disponível. Toque em "Extrato" para ver todas as movimentações.' },
+        { title: 'Pagar Contas', content: 'Toque em "Pagamentos". Escolha "Pagar conta". Escaneie o código de barras ou digite os números. Confira o valor e confirme.' }
+      ]
+    },
+    {
+      id: 'social',
+      title: 'Redes Sociais',
+      icon: Users,
+      color: 'bg-pink-500',
+      lessons: [
+        { title: 'Facebook Básico', content: 'Abra o Facebook. Role a tela para ver publicações de amigos. Toque no "curtir" (polegar) para gostar de uma publicação.' },
+        { title: 'Publicar no Facebook', content: 'Toque em "No que você está pensando?". Digite sua mensagem. Toque em "Publicar".' },
+        { title: 'Videochamada', content: 'No WhatsApp, abra uma conversa. Toque no ícone de câmera no topo. Aguarde a pessoa atender e sorria!' }
+      ]
+    }
+  ];
+
+  const fontSizeClasses = {
+    normal: { text: 'text-base', title: 'text-xl', heading: 'text-2xl' },
+    large: { text: 'text-lg', title: 'text-2xl', heading: 'text-3xl' },
+    xlarge: { text: 'text-xl', title: 'text-3xl', heading: 'text-4xl' }
+  };
+
+  const bgClass = highContrast ? 'bg-black' : 'bg-gradient-to-br from-blue-50 to-indigo-100';
+  const textClass = highContrast ? 'text-yellow-300' : 'text-gray-800';
+  const cardClass = highContrast ? 'bg-gray-900 border-4 border-yellow-300' : 'bg-white';
+  const buttonClass = highContrast ? 'bg-yellow-400 text-black' : 'bg-indigo-600 text-white';
+
+  useEffect(() => {
+    const completed = Object.keys(completedLessons).length;
+    const total = modules.reduce((acc, mod) => acc + mod.lessons.length, 0);
+    setUserProgress(Math.round((completed / total) * 100));
+  }, [completedLessons]);
+
+  const completeLesson = (moduleId, lessonIndex) => {
+    const key = ${moduleId}-${lessonIndex};
+    setCompletedLessons(prev => ({ ...prev, [key]: true }));
+  };
+
+  const HomeScreen = () => (
+    <div className={min-h-screen ${bgClass} p-6}>
+      <div className="max-w-4xl mx-auto">
+        <div className={${cardClass} rounded-3xl shadow-2xl p-8 mb-6}>
+          <h1 className={${fontSizeClasses[fontSize].heading} font-bold ${textClass} text-center mb-4}>
+            DigiSênior
+          </h1>
+          <p className={${fontSizeClasses[fontSize].text} ${textClass} text-center mb-6}>
+            Aprenda a usar seu smartphone com facilidade
+          </p>
+          
+          <div className={${highContrast ? 'bg-gray-800' : 'bg-indigo-50'} rounded-xl p-4 mb-6}>
+            <div className="flex justify-between items-center mb-2">
+              <span className={${fontSizeClasses[fontSize].text} ${textClass} font-semibold}>
+                Seu Progresso
+              </span>
+              <span className={${fontSizeClasses[fontSize].text} ${textClass} font-bold}>
+                {userProgress}%
+              </span>
+            </div>
+            <div className={w-full ${highContrast ? 'bg-gray-700' : 'bg-gray-200'} rounded-full h-4}>
+              <div 
+                className="bg-green-500 h-4 rounded-full transition-all duration-500"
+                style={{ width: ${userProgress}% }}
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 mb-6">
+          {modules.map((module) => {
+            const ModuleIcon = module.icon;
+            const moduleCompleted = module.lessons.every((_, idx) => 
+              completedLessons[${module.id}-${idx}]
+            );
+            
+            return (
+              <button
+                key={module.id}
+                onClick={() => {
+                  setCurrentModule(module);
+                  setCurrentLesson(0);
+                  setCurrentScreen('module');
+                }}
+                className={${cardClass} rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all transform hover:scale-102 flex items-center justify-between}
+              >
+                <div className="flex items-center gap-4">
+                  <div className={${module.color} p-4 rounded-xl}>
+                    <ModuleIcon className="w-8 h-8 text-white" />
+                  </div>
+                  <div className="text-left">
+                    <h3 className={${fontSizeClasses[fontSize].title} font-bold ${textClass}}>
+                      {module.title}
+                    </h3>
+                    <p className={${fontSizeClasses[fontSize].text} ${highContrast ? 'text-yellow-200' : 'text-gray-600'}}>
+                      {module.lessons.length} lições
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  {moduleCompleted && (
+                    <Check className="w-6 h-6 text-green-500" />
+                  )}
+                  <ChevronRight className={w-6 h-6 ${textClass}} />
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        <button
+          onClick={() => setCurrentScreen('settings')}
+          className={w-full ${cardClass} rounded-2xl p-6 shadow-lg flex items-center justify-between}
+        >
+          <div className="flex items-center gap-4">
+            <Settings className={w-8 h-8 ${textClass}} />
+            <span className={${fontSizeClasses[fontSize].title} font-bold ${textClass}}>
+              Configurações
+            </span>
+          </div>
+          <ChevronRight className={w-6 h-6 ${textClass}} />
+        </button>
+      </div>
+    </div>
+  );
+
+  const ModuleScreen = () => {
+    const lesson = currentModule.lessons[currentLesson];
+    const isCompleted = completedLessons[${currentModule.id}-${currentLesson}];
+
+    return (
+      <div className={min-h-screen ${bgClass} p-6}>
+        <div className="max-w-4xl mx-auto">
+          <button
+            onClick={() => setCurrentScreen('home')}
+            className={${buttonClass} rounded-xl p-4 mb-6 flex items-center gap-2 font-semibold ${fontSizeClasses[fontSize].text}}
+          >
+            <ArrowLeft className="w-6 h-6" />
+            Voltar
+          </button>
+
+          <div className={${cardClass} rounded-3xl shadow-2xl p-8}>
+            <div className="flex items-center gap-4 mb-6">
+              {React.createElement(currentModule.icon, { 
+                className: w-12 h-12 ${highContrast ? 'text-yellow-300' : currentModule.color.replace('bg-', 'text-')} 
+              })}
+              <h2 className={${fontSizeClasses[fontSize].heading} font-bold ${textClass}}>
+                {currentModule.title}
+              </h2>
+            </div>
+
+            <div className={${highContrast ? 'bg-gray-800' : 'bg-gray-50'} rounded-xl p-6 mb-6}>
+              <h3 className={${fontSizeClasses[fontSize].title} font-bold ${textClass} mb-4}>
+                Lição {currentLesson + 1}: {lesson.title}
+              </h3>
+              <p className={${fontSizeClasses[fontSize].text} ${textClass} leading-relaxed}>
+                {lesson.content}
+              </p>
+            </div>
+
+            <div className="flex gap-4 mb-6">
+              {!isCompleted ? (
+                <button
+                  onClick={() => completeLesson(currentModule.id, currentLesson)}
+                  className={flex-1 ${buttonClass} rounded-xl p-6 font-bold ${fontSizeClasses[fontSize].text} flex items-center justify-center gap-2}
+                >
+                  <Check className="w-6 h-6" />
+                  Concluir Lição
+                </button>
+              ) : (
+                <div className={flex-1 bg-green-500 text-white rounded-xl p-6 font-bold ${fontSizeClasses[fontSize].text} flex items-center justify-center gap-2}>
+                  <Check className="w-6 h-6" />
+                  Lição Concluída!
+                </div>
+              )}
+            </div>
+
+            <div className="flex gap-4">
+              <button
+                onClick={() => setCurrentLesson(Math.max(0, currentLesson - 1))}
+                disabled={currentLesson === 0}
+                className={flex-1 ${currentLesson === 0 ? 'bg-gray-300 text-gray-500' : buttonClass} rounded-xl p-4 font-bold ${fontSizeClasses[fontSize].text}}
+              >
+                ← Anterior
+              </button>
+              <button
+                onClick={() => {
+                  if (currentLesson < currentModule.lessons.length - 1) {
+                    setCurrentLesson(currentLesson + 1);
+                  } else {
+                    setCurrentScreen('home');
+                  }
+                }}
+                className={flex-1 ${buttonClass} rounded-xl p-4 font-bold ${fontSizeClasses[fontSize].text}}
+              >
+                {currentLesson < currentModule.lessons.length - 1 ? 'Próxima →' : 'Finalizar'}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  const SettingsScreen = () => (
+    <div className={min-h-screen ${bgClass} p-6}>
+      <div className="max-w-4xl mx-auto">
+        <button
+          onClick={() => setCurrentScreen('home')}
+          className={${buttonClass} rounded-xl p-4 mb-6 flex items-center gap-2 font-semibold ${fontSizeClasses[fontSize].text}}
+        >
+          <ArrowLeft className="w-6 h-6" />
+          Voltar
+        </button>
+
+        <div className={${cardClass} rounded-3xl shadow-2xl p-8}>
+          <h2 className={${fontSizeClasses[fontSize].heading} font-bold ${textClass} mb-8}>
+            Configurações de Acessibilidade
+          </h2>
+
+          <div className="space-y-6">
+            <div>
+              <label className={${fontSizeClasses[fontSize].title} font-semibold ${textClass} block mb-4}>
+                Tamanho da Letra
+              </label>
+              <div className="grid grid-cols-3 gap-4">
+                {['normal', 'large', 'xlarge'].map((size) => (
+                  <button
+                    key={size}
+                    onClick={() => setFontSize(size)}
+                    className={${fontSize === size ? buttonClass : `${cardClass} border-2 ${highContrast ? 'border-yellow-300' : 'border-gray-300'}} rounded-xl p-4 font-bold ${fontSizeClasses[fontSize].text} transition-all`}
+                  >
+                    {size === 'normal' ? 'Normal' : size === 'large' ? 'Grande' : 'Muito Grande'}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className={${highContrast ? 'bg-gray-800' : 'bg-gray-50'} rounded-xl p-6}>
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className={${fontSizeClasses[fontSize].title} font-bold ${textClass} mb-2}>
+                    Alto Contraste
+                  </h3>
+                  <p className={${fontSizeClasses[fontSize].text} ${highContrast ? 'text-yellow-200' : 'text-gray-600'}}>
+                    Melhora a visibilidade do texto
+                  </p>
+                </div>
+                <button
+                  onClick={() => setHighContrast(!highContrast)}
+                  className={w-20 h-12 rounded-full ${highContrast ? 'bg-yellow-400' : 'bg-gray-300'} relative transition-all}
+                >
+                  <div className={w-10 h-10 bg-white rounded-full absolute top-1 transition-all ${highContrast ? 'right-1' : 'left-1'}} />
+                </button>
+              </div>
+            </div>
+
+            <div className={${highContrast ? 'bg-gray-800' : 'bg-indigo-50'} rounded-xl p-6}>
+              <h3 className={${fontSizeClasses[fontSize].title} font-bold ${textClass} mb-4}>
+                Estatísticas de Aprendizado
+              </h3>
+              <div className="space-y-3">
+                <div className="flex justify-between">
+                  <span className={${fontSizeClasses[fontSize].text} ${textClass}}>Lições Concluídas:</span>
+                  <span className={${fontSizeClasses[fontSize].text} ${textClass} font-bold}>
+                    {Object.keys(completedLessons).length}
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span className={${fontSizeClasses[fontSize].text} ${textClass}}>Progresso Total:</span>
+                  <span className={${fontSizeClasses[fontSize].text} ${textClass} font-bold}>
+                    {userProgress}%
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <div>
+      {currentScreen === 'home' && <HomeScreen />}
+      {currentScreen === 'module' && <ModuleScreen />}
+      {currentScreen === 'settings' && <SettingsScreen />}
+    </div>
+  );
+};
+
+export default DigiSeniorApp;
